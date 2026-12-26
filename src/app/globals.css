@@ -1,0 +1,260 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-alabaster: #faf6f0;
+  --color-surface: #ffffff;
+  --color-surface-warm: #f4ece1;
+  --color-border-warm: #e6dbcc;
+  --color-terracotta: #c85a32;
+  --color-terracotta-hover: #ad4721;
+  --color-terracotta-soft: #fcebe4;
+  --color-sage: #275840;
+  --color-sage-soft: #e6f2ec;
+  --color-espresso: #1c1613;
+  --color-taupe: #685e56;
+  --color-amber-warm: #b56817;
+  --color-amber-soft: #fdf2e0;
+  --font-serif: "Georgia", "Iowan Old Style", "Palatino Linotype", "Times New Roman", serif;
+  --font-sans: "Segoe UI", "Inter", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+html,
+body {
+  background-color: #faf6f0;
+  color: #1c1613;
+  font-family: var(--font-sans);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.font-editorial {
+  font-family: var(--font-serif);
+}
+
+/* ===== Ambient Mesh Gradient Canvas ===== */
+.mesh-canvas {
+  background:
+    radial-gradient(at 10% 10%, rgba(200, 90, 50, 0.14) 0px, transparent 48%),
+    radial-gradient(at 88% 8%, rgba(233, 184, 91, 0.18) 0px, transparent 45%),
+    radial-gradient(at 80% 85%, rgba(39, 88, 64, 0.13) 0px, transparent 46%),
+    radial-gradient(at 15% 88%, rgba(200, 90, 50, 0.09) 0px, transparent 42%),
+    #faf6f0;
+}
+
+.mesh-hero-dark {
+  background:
+    radial-gradient(circle at 18% 20%, rgba(226, 117, 71, 0.48) 0%, transparent 48%),
+    radial-gradient(circle at 82% 18%, rgba(233, 184, 91, 0.25) 0%, transparent 44%),
+    radial-gradient(circle at 75% 88%, rgba(45, 106, 79, 0.48) 0%, transparent 52%),
+    linear-gradient(145deg, #1b1411 0%, #2a1d17 48%, #1d2a23 100%);
+}
+
+.btn-gradient-primary {
+  background: linear-gradient(135deg, #cf6239 0%, #b54720 100%);
+  box-shadow: 0 6px 18px -6px rgba(200, 90, 50, 0.55);
+}
+.btn-gradient-primary:hover {
+  background: linear-gradient(135deg, #c1542c 0%, #9f3d1a 100%);
+  box-shadow: 0 10px 24px -8px rgba(200, 90, 50, 0.65);
+}
+
+.btn-gradient-sage {
+  background: linear-gradient(135deg, #2e674c 0%, #204b36 100%);
+  box-shadow: 0 6px 18px -6px rgba(39, 88, 64, 0.45);
+}
+
+.glass-panel {
+  background: rgba(255, 255, 255, 0.78);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.glass-dark {
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+/* ===== Keyframe Animations ===== */
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-10px) rotate(0.4deg);
+  }
+}
+
+@keyframes floatReverse {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(9px) rotate(-0.5deg);
+  }
+}
+
+@keyframes bloomDrift {
+  0%, 100% {
+    transform: translate(0, 0) scale(1);
+  }
+  50% {
+    transform: translate(24px, -18px) scale(1.08);
+  }
+}
+
+@keyframes fadeUpIn {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes popIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes shimmerBar {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+@keyframes pulseRing {
+  0% {
+    transform: scale(0.88);
+    opacity: 0.7;
+  }
+  70% {
+    transform: scale(1.38);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.38);
+    opacity: 0;
+  }
+}
+
+@keyframes waveEq {
+  0%, 100% {
+    transform: scaleY(0.32);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes barGrow {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.animate-float-slow {
+  animation: floatSlow 6.5s ease-in-out infinite;
+}
+.animate-float-reverse {
+  animation: floatReverse 7.5s ease-in-out infinite;
+}
+.animate-bloom {
+  animation: bloomDrift 16s ease-in-out infinite;
+}
+.animate-fade-up {
+  animation: fadeUpIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.animate-pop-in {
+  animation: popIn 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.animate-pulse-ring {
+  animation: pulseRing 2s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+}
+.animate-bar-grow {
+  transform-origin: left center;
+  animation: barGrow 0.75s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.wave-bar {
+  transform-origin: bottom center;
+  animation: waveEq 0.9s ease-in-out infinite;
+}
+
+.shimmer-gradient {
+  background: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.45) 50%, rgba(255,255,255,0) 100%);
+  background-size: 200% 100%;
+  animation: shimmerBar 2.8s linear infinite;
+}
+
+/* Hover lift polish */
+.card-interactive {
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 220ms ease, border-color 220ms ease;
+}
+.card-interactive:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 32px -18px rgba(28, 22, 19, 0.25);
+  border-color: rgba(200, 90, 50, 0.45);
+}
+
+/* Respect accessibility motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  .animate-float-slow,
+  .animate-float-reverse,
+  .animate-bloom,
+  .animate-fade-up,
+  .animate-pop-in,
+  .animate-pulse-ring,
+  .animate-bar-grow,
+  .wave-bar,
+  .shimmer-gradient {
+    animation: none !important;
+  }
+}
+
+/* Smooth thin scrollbar */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Subtle custom scrollbars for split panes */
+.soft-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+.soft-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.soft-scroll::-webkit-scrollbar-thumb {
+  background: rgba(104, 94, 86, 0.22);
+  border-radius: 999px;
+}
+
+.pb-safe {
+  padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+}

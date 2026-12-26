@@ -1,0 +1,25 @@
+# dependencies
+/node_modules
+/.pnp
+.pnp.*
+
+# next.js
+/.next/
+/out/
+next-env.d.ts
+
+# local demo persistence
+/.data/
+
+# misc
+.DS_Store
+*.pem
+*.log
+*.tsbuildinfo
+
+# env files
+.env
+.env*.local
+
+# editor
+.vscode/
