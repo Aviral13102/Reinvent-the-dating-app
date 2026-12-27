@@ -203,14 +203,24 @@ body {
   animation: shimmerBar 2.8s linear infinite;
 }
 
-/* Hover lift polish */
+/* Hover lift polish (scoped to hover-capable devices so taps don't stick) */
 .card-interactive {
   transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 220ms ease, border-color 220ms ease;
 }
-.card-interactive:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 14px 32px -18px rgba(28, 22, 19, 0.25);
-  border-color: rgba(200, 90, 50, 0.45);
+@media (hover: hover) {
+  .card-interactive:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 32px -18px rgba(28, 22, 19, 0.25);
+    border-color: rgba(200, 90, 50, 0.45);
+  }
+}
+
+button,
+a,
+input,
+select,
+textarea {
+  touch-action: manipulation;
 }
 
 /* Respect accessibility motion preferences */

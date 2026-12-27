@@ -372,7 +372,7 @@ export default function DateDetailPage() {
                     key={s.iso}
                     type="button"
                     onClick={() => toggleSlot(s.iso)}
-                    className={`rounded-xl border px-3 py-2.5 text-left text-xs cursor-pointer transition-all ${
+                    className={`min-h-[52px] rounded-xl border px-3 py-2.5 text-left text-xs cursor-pointer transition-all ${
                       overlap
                         ? "border-[#275840] bg-[#E6F2EC] text-[#275840] font-semibold"
                         : mine
@@ -427,13 +427,13 @@ export default function DateDetailPage() {
                   { label: "Did you feel safe & respected?", val: feltSafe, set: setFeltSafe, noLabel: "No" },
                   { label: "Would you meet again?", val: wouldMeetAgain, set: setWouldMeetAgain, noLabel: "No" },
                 ].map((row) => (
-                  <div key={row.label} className="flex items-center justify-between rounded-xl border border-[#E6DBCC] bg-[#FAF6F0] px-4 py-2.5">
+                  <div key={row.label} className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 rounded-xl border border-[#E6DBCC] bg-[#FAF6F0] px-4 py-3">
                     <span className="font-medium text-[#1C1613]">{row.label}</span>
-                    <div className="flex gap-1.5">
-                      <button type="button" onClick={() => row.set(true)} className={`rounded-lg px-2.5 py-1 font-semibold cursor-pointer ${row.val ? "bg-[#275840] text-white" : "bg-white border border-[#E6DBCC]"}`}>
+                    <div className="flex gap-1.5 shrink-0">
+                      <button type="button" onClick={() => row.set(true)} className={`flex-1 sm:flex-none rounded-lg px-3 py-1.5 font-semibold cursor-pointer ${row.val ? "bg-[#275840] text-white" : "bg-white border border-[#E6DBCC]"}`}>
                         Yes
                       </button>
-                      <button type="button" onClick={() => row.set(false)} className={`rounded-lg px-2.5 py-1 font-semibold cursor-pointer ${!row.val ? "bg-[#B4382A] text-white" : "bg-white border border-[#E6DBCC]"}`}>
+                      <button type="button" onClick={() => row.set(false)} className={`flex-1 sm:flex-none rounded-lg px-3 py-1.5 font-semibold cursor-pointer ${!row.val ? "bg-[#B4382A] text-white" : "bg-white border border-[#E6DBCC]"}`}>
                         {row.noLabel}
                       </button>
                     </div>

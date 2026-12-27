@@ -168,7 +168,7 @@ export default function DropPage() {
 
         {/* Selector pills for the 1–3 curated matches */}
         {activeMatches.length > 1 && (
-          <div className="flex flex-wrap gap-2">
+          <div className="flex w-full sm:w-auto gap-2 overflow-x-auto no-scrollbar pb-0.5 flex-nowrap sm:flex-wrap">
             {activeMatches.map((m, idx) => (
               <button
                 key={m.id}
@@ -177,7 +177,7 @@ export default function DropPage() {
                   setSelectedIdx(idx);
                   setReplyNote("");
                 }}
-                className={`flex items-center gap-2 rounded-full border px-3 py-1.5 text-xs font-semibold cursor-pointer transition-all ${
+                className={`flex shrink-0 items-center gap-2 rounded-full border px-3 py-1.5 text-xs font-semibold cursor-pointer transition-all ${
                   current?.id === m.id
                     ? "border-[#1C1613] bg-[#1C1613] text-white shadow-sm"
                     : "border-[#E6DBCC] bg-white text-[#685E56] hover:border-[#C85A32]/50"
@@ -411,25 +411,25 @@ export default function DropPage() {
             )}
 
             {/* Action Bar with Optional Prompt Reply */}
-            <Card className="p-5 space-y-3">
+            <Card className="p-4 sm:p-5 space-y-3">
               {current.status === "date_booked" || current.status === "mutual" ? (
-                <div className="flex flex-wrap items-center justify-between gap-3">
-                  <Badge tone="sage">
+                <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+                  <Badge tone="sage" className="w-fit">
                     <CalendarHeart className="h-3.5 w-3.5" />
                     {current.status === "date_booked" ? "Date Booked" : "Mutual Match Unlocked"}
                   </Badge>
-                  <div className="flex gap-2">
+                  <div className="grid grid-cols-2 sm:flex gap-2">
                     {current.chatId && (
-                      <Link href={`/chats/${current.chatId}`}>
-                        <Button variant="outline" size="sm">
+                      <Link href={`/chats/${current.chatId}`} className="block">
+                        <Button variant="outline" size="sm" className="w-full sm:w-auto">
                           <MessageCircle className="h-3.5 w-3.5" />
                           Open Chat
                         </Button>
                       </Link>
                     )}
                     {current.bookingId && (
-                      <Link href={`/dates/${current.bookingId}`}>
-                        <Button size="sm" className="btn-gradient-primary text-white">
+                      <Link href={`/dates/${current.bookingId}`} className="block">
+                        <Button size="sm" className="btn-gradient-primary text-white w-full sm:w-auto">
                           <CalendarHeart className="h-3.5 w-3.5" />
                           View Date Pass
                         </Button>
@@ -438,8 +438,8 @@ export default function DropPage() {
                   </div>
                 </div>
               ) : current.myDecision === "accepted" ? (
-                <div className="flex items-center justify-between gap-3">
-                  <Badge tone="amber">
+                <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5">
+                  <Badge tone="amber" className="w-fit">
                     Waiting for {current.otherProfile.full_name.split(" ")[0]}
                   </Badge>
                   <p className="text-xs text-[#685E56]">
@@ -453,9 +453,10 @@ export default function DropPage() {
                     onChange={(e) => setReplyNote(e.target.value)}
                     placeholder={`Optional note to ${current.otherProfile.full_name.split(" ")[0]} (sent automatically if mutual)…`}
                   />
-                  <div className="flex flex-wrap items-center justify-between gap-3">
+                  <div className="grid grid-cols-2 sm:flex sm:items-center sm:justify-between gap-2.5 sm:gap-3">
                     <Button
                       variant="outline"
+                      className="w-full sm:w-auto"
                       disabled={actingId !== null}
                       onClick={() => respond(current.id, "passed")}
                     >
@@ -466,7 +467,7 @@ export default function DropPage() {
                       size="lg"
                       disabled={actingId !== null}
                       onClick={() => respond(current.id, "accepted")}
-                      className="btn-gradient-primary text-white px-7"
+                      className="btn-gradient-primary text-white w-full sm:w-auto sm:px-7"
                     >
                       <Heart className="h-4 w-4" />
                       {actingId === current.id ? "Sending…" : "Say Yes to Meet"}

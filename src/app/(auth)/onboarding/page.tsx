@@ -259,8 +259,30 @@ export default function OnboardingPage() {
         </p>
       </aside>
 
+      {/* Compact Mobile Brand + 3-Step Indicator (phones/tablets only) */}
+      <div className="lg:hidden mesh-hero-dark px-5 py-3.5 text-white flex items-center justify-between">
+        <Link href="/" className="flex items-center gap-2">
+          <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-white/15 font-editorial text-xs font-bold border border-white/20">
+            CT
+          </span>
+          <span className="font-editorial text-base font-semibold">Common Table</span>
+        </Link>
+        <div className="flex items-center gap-1.5">
+          {[1, 2, 3].map((n) => (
+            <span
+              key={n}
+              className={`flex h-6 w-6 items-center justify-center rounded-full text-[11px] font-bold ${
+                step >= n ? "bg-[#E9B85B] text-[#1C1613]" : "border border-white/35 text-white/70"
+              }`}
+            >
+              {step > n ? "✓" : n}
+            </span>
+          ))}
+        </div>
+      </div>
+
       {/* Right Scrollable Wizard Canvas */}
-      <main className="flex-1 min-w-0 min-h-screen mesh-canvas px-5 py-8 sm:px-10 flex flex-col justify-center">
+      <main className="flex-1 min-w-0 min-h-[calc(100dvh-3.75rem)] lg:min-h-screen mesh-canvas px-4 py-6 sm:px-10 sm:py-8 flex flex-col justify-center">
         <div className="mx-auto w-full max-w-2xl">
           <div className="flex items-center justify-between mb-4">
             <BackButton
@@ -327,9 +349,9 @@ export default function OnboardingPage() {
                 ))}
               </div>
 
-              <div className="mt-6 flex items-center justify-between gap-2">
-                <Link href="/">
-                  <Button variant="outline">
+              <div className="mt-6 flex flex-col-reverse sm:flex-row sm:items-center sm:justify-between gap-2.5">
+                <Link href="/" className="block sm:inline-block">
+                  <Button variant="outline" className="w-full sm:w-auto">
                     <ArrowLeft className="h-4 w-4" />
                     Back to Home
                   </Button>
@@ -338,7 +360,7 @@ export default function OnboardingPage() {
                   disabled={!canProceedStep1}
                   onClick={() => setStep(2)}
                   size="lg"
-                  className="btn-gradient-primary text-white"
+                  className="btn-gradient-primary text-white w-full sm:w-auto"
                 >
                   Continue to Verification
                   <ArrowRight className="h-4 w-4" />
@@ -476,8 +498,8 @@ export default function OnboardingPage() {
                 />
 
                 {cameraActive ? (
-                  <div className="relative overflow-hidden rounded-2xl border-2 border-[#275840] bg-black">
-                    <video ref={videoRef} autoPlay playsInline muted className="h-56 w-full object-cover mirror" />
+                  <div className="relative mx-auto max-w-[260px] sm:max-w-none overflow-hidden rounded-2xl border-2 border-[#275840] bg-black aspect-square sm:aspect-auto">
+                    <video ref={videoRef} autoPlay playsInline muted className="h-full sm:h-56 w-full object-cover mirror" />
                     <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
                       <div className="h-40 w-32 rounded-[50%] border-2 border-dashed border-white/80" />
                     </div>
@@ -549,9 +571,9 @@ export default function OnboardingPage() {
                 </label>
               )}
 
-              <div className="mt-6 flex items-center justify-between gap-2">
-                <Button variant="outline" onClick={() => setStep(1)}>Back</Button>
-                <Button disabled={!canProceedStep2} onClick={() => setStep(3)} size="lg" className="btn-gradient-primary text-white">
+              <div className="mt-6 flex flex-col-reverse sm:flex-row sm:items-center sm:justify-between gap-2.5">
+                <Button variant="outline" onClick={() => setStep(1)} className="w-full sm:w-auto">Back</Button>
+                <Button disabled={!canProceedStep2} onClick={() => setStep(3)} size="lg" className="btn-gradient-primary text-white w-full sm:w-auto">
                   Compatibility Quiz
                   <ArrowRight className="h-4 w-4" />
                 </Button>
@@ -601,9 +623,9 @@ export default function OnboardingPage() {
                 ))}
               </div>
 
-              <div className="mt-6 flex items-center justify-between gap-2 border-t border-[#E6DBCC] pt-4">
-                <Button variant="outline" onClick={() => setStep(2)}>Back</Button>
-                <Button onClick={handleSubmit} disabled={submitting} size="lg" className="btn-gradient-primary text-white">
+              <div className="mt-6 flex flex-col-reverse sm:flex-row sm:items-center sm:justify-between gap-2.5 border-t border-[#E6DBCC] pt-4">
+                <Button variant="outline" onClick={() => setStep(2)} className="w-full sm:w-auto">Back</Button>
+                <Button onClick={handleSubmit} disabled={submitting} size="lg" className="btn-gradient-primary text-white w-full sm:w-auto">
                   {submitting ? "Verifying & Creating Account…" : "Complete & Enter Common Table"}
                   <CheckCircle2 className="h-4 w-4" />
                 </Button>

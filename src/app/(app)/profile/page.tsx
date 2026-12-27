@@ -152,20 +152,22 @@ export default function ProfilePage() {
     <div className="grid gap-6 lg:grid-cols-12 items-start animate-fade-up">
       {/* Left: Sticky Live Member Card Preview */}
       <StickyRail className="lg:col-span-5 space-y-4">
-        <PhotoGallery
-          photos={user.photos}
-          alt={user.full_name}
-          badgeSlot={
-            <div className="text-white">
-              <p className="font-editorial text-2xl font-semibold">
-                {user.full_name}, {user.age}
-              </p>
-              <p className="text-xs text-white/85">
-                {user.role_title} · {user.neighbourhood}
-              </p>
-            </div>
-          }
-        />
+        <div className="max-w-xs mx-auto lg:max-w-none">
+          <PhotoGallery
+            photos={user.photos}
+            alt={user.full_name}
+            badgeSlot={
+              <div className="text-white">
+                <p className="font-editorial text-2xl font-semibold">
+                  {user.full_name}, {user.age}
+                </p>
+                <p className="text-xs text-white/85">
+                  {user.role_title} · {user.neighbourhood}
+                </p>
+              </div>
+            }
+          />
+        </div>
 
         <label className="flex h-10 w-full cursor-pointer items-center justify-center gap-2 rounded-xl border border-dashed border-[#C85A32]/60 bg-white text-xs font-semibold text-[#C85A32] hover:bg-[#FCEBE4]">
           <Upload className="h-4 w-4" />

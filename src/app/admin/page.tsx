@@ -162,8 +162,54 @@ export default function AdminDashboardPage() {
   return (
     <div className="min-h-screen w-full mesh-canvas">
       <div className="mx-auto flex w-full max-w-[1600px] min-h-screen flex-col lg:flex-row lg:items-start">
-        {/* Left Sticky Control Rail */}
-        <aside className="w-full lg:w-64 xl:w-72 shrink-0">
+        {/* Compact Sticky Mobile Header (phones/tablets only) */}
+        <header className="lg:hidden sticky top-0 z-30 border-b border-[#E6DBCC] glass-panel px-3.5 py-2.5 space-y-2">
+          <div className="flex items-center justify-between gap-2">
+            <div className="flex items-center gap-2 min-w-0">
+              <Link
+                href="/"
+                className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border border-[#E6DBCC] bg-white text-[#685E56]"
+                aria-label="Back to Home"
+              >
+                <ArrowLeft className="h-4 w-4" />
+              </Link>
+              <div className="min-w-0">
+                <h1 className="font-editorial text-base font-semibold leading-tight text-[#1C1613] truncate">
+                  Ops Console
+                </h1>
+                <p className="text-[10px] text-[#275840] truncate">
+                  {m.persistenceMode === "supabase_hybrid" ? "Supabase Cloud" : "Local Store"}
+                </p>
+              </div>
+            </div>
+            <div className="flex items-center gap-1.5 shrink-0">
+              <Button variant="outline" size="sm" onClick={handleReset} disabled={resetting} className="px-2.5" title="Reset Seed Data">
+                <RotateCcw className="h-3.5 w-3.5" />
+              </Button>
+              <Button size="sm" className="btn-gradient-primary text-white px-3" onClick={runDrop} disabled={runningDrop}>
+                <Play className="h-3.5 w-3.5" />
+                {runningDrop ? "…" : "Drop"}
+              </Button>
+            </div>
+          </div>
+          <nav className="flex gap-1.5 overflow-x-auto no-scrollbar pb-0.5 text-[11px] font-semibold">
+            <a href="#kpis" className="shrink-0 rounded-full border border-[#E6DBCC] bg-white px-3 py-1 text-[#1C1613]">
+              KPIs
+            </a>
+            <a href="#ratio-gate" className="shrink-0 rounded-full border border-[#E6DBCC] bg-white px-3 py-1 text-[#1C1613]">
+              Ratio Gate
+            </a>
+            <a href="#drops" className="shrink-0 rounded-full border border-[#E6DBCC] bg-white px-3 py-1 text-[#1C1613]">
+              Drops
+            </a>
+            <a href="#safety-queue" className="shrink-0 rounded-full border border-[#E6DBCC] bg-white px-3 py-1 text-[#1C1613]">
+              Safety ({m.openReports})
+            </a>
+          </nav>
+        </header>
+
+        {/* Left Sticky Control Rail (Desktop only — unchanged) */}
+        <aside className="hidden lg:block lg:w-64 xl:w-72 shrink-0">
           <StickyRail
             topOffset={0}
             bottomOffset={0}

@@ -84,8 +84,21 @@ export default function LoginPage() {
         </p>
       </aside>
 
+      {/* Compact Mobile Brand Header (phones/tablets only) */}
+      <div className="lg:hidden mesh-hero-dark px-5 py-4 text-white flex items-center justify-between">
+        <Link href="/" className="flex items-center gap-2.5">
+          <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-white/15 font-editorial text-xs font-bold border border-white/20">
+            CT
+          </span>
+          <span className="font-editorial text-lg font-semibold">Common Table</span>
+        </Link>
+        <span className="text-[10px] font-semibold uppercase tracking-wider text-[#E9B85B]">
+          Bengaluru
+        </span>
+      </div>
+
       {/* Right Scrollable Sign-In Form */}
-      <div className="flex-1 min-w-0 min-h-screen flex flex-col justify-center mesh-canvas px-6 py-12 sm:px-12">
+      <div className="flex-1 min-w-0 min-h-[calc(100dvh-4rem)] lg:min-h-screen flex flex-col justify-center mesh-canvas px-5 py-8 sm:px-12 sm:py-12">
         <div className="mx-auto w-full max-w-md">
           <Link
             href="/"

@@ -816,8 +816,68 @@ export function InteractiveWalkthrough({
   if (sidebarLayout) {
     return (
       <div className="mx-auto flex w-full max-w-[1600px] min-h-screen flex-col lg:flex-row lg:items-start">
-        {/* Left Sticky Walkthrough Rail */}
-        <aside className="w-full lg:w-64 xl:w-72 shrink-0">
+        {/* Compact Sticky Mobile Bar (phones/tablets only) */}
+        <header className="lg:hidden sticky top-0 z-30 border-b border-[#E6DBCC] glass-panel px-3.5 py-2.5 space-y-2">
+          <div className="flex items-center justify-between gap-2">
+            <Link
+              href="/"
+              className="inline-flex items-center gap-1 rounded-xl border border-[#E6DBCC] bg-white px-2.5 py-1.5 text-xs font-semibold text-[#1C1613]"
+            >
+              <ArrowLeft className="h-3.5 w-3.5" />
+              Home
+            </Link>
+            <div className="flex items-center gap-1.5">
+              <button
+                type="button"
+                onClick={() => setEvaluatorMode((v) => !v)}
+                className={`inline-flex h-8 items-center gap-1 rounded-lg border px-2.5 text-[11px] font-semibold cursor-pointer ${
+                  evaluatorMode
+                    ? "border-[#1C1613] bg-[#1C1613] text-white"
+                    : "border-[#E6DBCC] bg-white text-[#1C1613]"
+                }`}
+              >
+                <BookOpen className="h-3 w-3" />
+                Reasoning
+              </button>
+              <Button
+                size="sm"
+                variant={autoPlaying ? "sage" : "outline"}
+                onClick={() => setAutoPlaying((p) => !p)}
+                className="px-2.5"
+              >
+                {autoPlaying ? <Pause className="h-3.5 w-3.5" /> : <Play className="h-3.5 w-3.5" />}
+              </Button>
+              <Button size="sm" variant="outline" onClick={resetAll} className="px-2" title="Reset">
+                <RotateCcw className="h-3.5 w-3.5" />
+              </Button>
+            </div>
+          </div>
+          <div className="flex gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+            {STAGES.map((s) => {
+              const active = stage === s.id;
+              return (
+                <button
+                  key={s.id}
+                  type="button"
+                  onClick={() => {
+                    setAutoPlaying(false);
+                    setStage(s.id);
+                  }}
+                  className={`shrink-0 rounded-full border px-3 py-1 text-[11px] font-semibold cursor-pointer ${
+                    active
+                      ? "btn-gradient-primary border-transparent text-white"
+                      : "border-[#E6DBCC] bg-white text-[#685E56]"
+                  }`}
+                >
+                  {s.short}
+                </button>
+              );
+            })}
+          </div>
+        </header>
+
+        {/* Left Sticky Walkthrough Rail (Desktop only — unchanged) */}
+        <aside className="hidden lg:block lg:w-64 xl:w-72 shrink-0">
           <StickyRail
             topOffset={0}
             bottomOffset={0}
@@ -974,6 +1034,7 @@ export function InteractiveWalkthrough({
           {reasoningCallout}
           {mobileSwitcher}
           {twinScreens}
+          <div className="lg:hidden">{liveLaunchCard}</div>
           {afterContentSlot}
         </main>
       </div>

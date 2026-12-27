@@ -14,14 +14,35 @@ export function PhotoGallery({
 }) {
   const safePhotos = photos.length > 0 ? photos : [];
   const [index, setIndex] = React.useState(0);
+  const touchStartX = React.useRef<number | null>(null);
 
   if (safePhotos.length === 0) return null;
 
   const prev = () => setIndex((i) => (i - 1 + safePhotos.length) % safePhotos.length);
   const next = () => setIndex((i) => (i + 1) % safePhotos.length);
 
+  function handleTouchStart(e: React.TouchEvent<HTMLDivElement>) {
+    touchStartX.current = e.touches[0]?.clientX ?? null;
+  }
+
+  function handleTouchEnd(e: React.TouchEvent<HTMLDivElement>) {
+    if (safePhotos.length <= 1 || touchStartX.current === null) return;
+    const endX = e.changedTouches[0]?.clientX;
+    if (typeof endX !== "number") return;
+    const delta = endX - touchStartX.current;
+    touchStartX.current = null;
+    if (Math.abs(delta) > 40) {
+      if (delta < 0) next();
+      else prev();
+    }
+  }
+
   return (
-    <div className="relative aspect-[4/5] w-full overflow-hidden rounded-3xl border border-[#E6DBCC] bg-[#F4ECE1] group shadow-sm">
+    <div
+      onTouchStart={handleTouchStart}
+      onTouchEnd={handleTouchEnd}
+      className="relative aspect-[4/5] w-full overflow-hidden rounded-3xl border border-[#E6DBCC] bg-[#F4ECE1] group shadow-sm select-none"
+    >
       <img
         key={safePhotos[index]}
         src={safePhotos[index]}
@@ -30,6 +51,13 @@ export function PhotoGallery({
         decoding="async"
         className="h-full w-full object-cover animate-pop-in"
       />
+      {/* Touch tap zones on phones (left 35% = prev, right 65% = next) */}
+      {safePhotos.length > 1 && (
+        <div className="sm:hidden absolute inset-0 z-[5] flex" aria-hidden="true">
+          <button type="button" onClick={prev} className="w-[35%] h-full cursor-pointer" tabIndex={-1} />
+          <button type="button" onClick={next} className="w-[65%] h-full cursor-pointer" tabIndex={-1} />
+        </div>
+      )}
       <div className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#1C1613]/65 via-[#1C1613]/15 to-transparent" />
 
       {/* Top progress bars */}

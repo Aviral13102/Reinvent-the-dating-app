@@ -87,6 +87,7 @@ export default function ChatRoomPage() {
   const [openers, setOpeners] = React.useState<string[]>([]);
   const [openerSource, setOpenerSource] = React.useState("");
   const [loadingOpeners, setLoadingOpeners] = React.useState(false);
+  const [activeReactMsgId, setActiveReactMsgId] = React.useState<string | null>(null);
   const bottomRef = React.useRef<HTMLDivElement>(null);
   const reqIdRef = React.useRef(0);
 
@@ -222,7 +223,7 @@ export default function ChatRoomPage() {
   }
 
   return (
-    <div className="grid gap-5 lg:grid-cols-12 h-[calc(100vh-8rem)] min-h-[560px]">
+    <div className="grid gap-5 lg:grid-cols-12 h-[calc(100dvh-3.5rem)] lg:h-[calc(100vh-8rem)] lg:min-h-[560px]">
       {/* Desktop Split-Pane Inbox */}
       <div className="hidden lg:flex lg:col-span-4 flex-col rounded-3xl border border-[#E6DBCC] bg-white overflow-hidden">
         <div className="border-b border-[#E6DBCC] p-4 flex items-center justify-between bg-[#FAF6F0]/70">
@@ -264,54 +265,54 @@ export default function ChatRoomPage() {
       </div>
 
       {/* Right Active Thread */}
-      <div className="lg:col-span-8 flex flex-col rounded-3xl border border-[#E6DBCC] bg-white overflow-hidden shadow-xs">
+      <div className="lg:col-span-8 flex flex-col min-h-0 rounded-none border-y lg:rounded-3xl lg:border border-[#E6DBCC] bg-white overflow-hidden shadow-xs">
         {/* Thread Header */}
-        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E6DBCC] px-4 py-3 bg-[#FAF6F0]/80">
-          <div className="flex items-center gap-2.5">
-            <Link href="/chats" className="lg:hidden rounded-lg p-1.5 text-[#685E56] hover:bg-[#F4ECE1]">
+        <div className="flex items-center justify-between gap-2 border-b border-[#E6DBCC] px-3 sm:px-4 py-2.5 sm:py-3 bg-[#FAF6F0]/80 shrink-0">
+          <div className="flex items-center gap-2 sm:gap-2.5 min-w-0 flex-1">
+            <Link href="/chats" className="lg:hidden rounded-lg p-1.5 text-[#685E56] hover:bg-[#F4ECE1] shrink-0">
               <ArrowLeft className="h-4 w-4" />
             </Link>
             {data.chat.type === "table" ? (
-              <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#E6F2EC] text-[#275840]">
+              <span className="flex h-9 w-9 sm:h-10 sm:w-10 shrink-0 items-center justify-center rounded-xl bg-[#E6F2EC] text-[#275840]">
                 <Users className="h-5 w-5" />
               </span>
             ) : (
               data.otherProfile && (
-                <img src={data.otherProfile.avatar_url} alt={data.otherProfile.full_name} className="h-10 w-10 rounded-xl object-cover border border-[#E6DBCC]" />
+                <img src={data.otherProfile.avatar_url} alt={data.otherProfile.full_name} className="h-9 w-9 sm:h-10 sm:w-10 shrink-0 rounded-xl object-cover border border-[#E6DBCC]" />
               )
             )}
-            <div>
-              <h1 className="font-editorial text-base font-semibold leading-tight text-[#1C1613]">
+            <div className="min-w-0">
+              <h1 className="font-editorial text-sm sm:text-base font-semibold leading-tight text-[#1C1613] truncate">
                 {data.chat.type === "table" ? data.table?.title : data.otherProfile?.full_name}
               </h1>
-              <p className="text-[11px] text-[#275840] font-medium">
+              <p className="text-[10px] sm:text-[11px] text-[#275840] font-medium truncate">
                 {data.chat.type === "table" ? "Verified Table Logistics" : `${data.otherProfile?.neighbourhood ?? ""} · Verified`}
               </p>
             </div>
           </div>
 
-          <div className="flex items-center gap-1.5">
+          <div className="flex items-center gap-1 sm:gap-1.5 shrink-0">
             {data.chat.type === "match" && (
-              <Button size="sm" variant="outline" onClick={() => setCallOpen(true)} title="Masked Audio Call">
+              <Button size="sm" variant="outline" className="px-2.5" onClick={() => setCallOpen(true)} title="Masked Audio Call">
                 <PhoneCall className="h-3.5 w-3.5 text-[#275840]" />
               </Button>
             )}
             {data.chat.type === "match" && data.chat.is_active && (
-              <Button size="sm" variant="outline" onClick={() => setProposeOpen(true)}>
+              <Button size="sm" variant="outline" className="px-2.5 sm:px-3" onClick={() => setProposeOpen(true)} title="Propose Date">
                 <Coffee className="h-3.5 w-3.5 text-[#C85A32]" />
                 <span className="hidden sm:inline">Propose Date</span>
               </Button>
             )}
             {data.booking && (
               <Link href={`/dates/${data.booking.id}`}>
-                <Button size="sm" variant="sage">
+                <Button size="sm" variant="sage" className="px-2.5 sm:px-3" title="Date Pass">
                   <CalendarHeart className="h-3.5 w-3.5" />
                   <span className="hidden sm:inline">Date Pass</span>
                 </Button>
               </Link>
             )}
             {data.chat.type === "match" && data.chat.is_active && (
-              <Button size="sm" variant="ghost" onClick={() => setCloseOpen(true)}>
+              <Button size="sm" variant="ghost" className="px-2" onClick={() => setCloseOpen(true)} title="Close Loop Politely">
                 <HeartHandshake className="h-3.5 w-3.5" />
               </Button>
             )}
@@ -389,7 +390,10 @@ export default function ChatRoomPage() {
                   </div>
                 ) : (
                   <div
-                    className={`max-w-[80%] rounded-2xl px-4 py-2.5 text-sm shadow-[0_1px_2px_rgba(0,0,0,0.03)] ${
+                    onClick={() =>
+                      setActiveReactMsgId((prev) => (prev === m.id ? null : m.id))
+                    }
+                    className={`max-w-[82%] sm:max-w-[80%] rounded-2xl px-3.5 sm:px-4 py-2.5 text-sm shadow-[0_1px_2px_rgba(0,0,0,0.03)] cursor-pointer lg:cursor-default ${
                       m.kind === "close_loop"
                         ? "border border-[#EED9B8] bg-[#FDF2E0] text-[#6B4A1E] italic"
                         : mine
@@ -397,7 +401,7 @@ export default function ChatRoomPage() {
                           : "border border-[#E6DBCC] bg-white text-[#1C1613]"
                     }`}
                   >
-                    <p className="leading-relaxed">{m.body}</p>
+                    <p className="leading-relaxed break-words">{m.body}</p>
                     <div className={`mt-1 flex items-center justify-end gap-1 text-[9px] ${mine && m.kind !== "close_loop" ? "text-white/75" : "text-[#685E56]"}`}>
                       <span>{formatShortTime(m.created_at)}</span>
                       {mine && ((m.read_by?.length ?? 0) > 1 ? <CheckCheck className="h-3 w-3" /> : <Check className="h-3 w-3" />)}
@@ -405,8 +409,8 @@ export default function ChatRoomPage() {
                   </div>
                 )}
 
-                {/* Emoji Reactions + Hover Picker */}
-                <div className="mt-1 flex items-center gap-1">
+                {/* Emoji Reactions + Hover (PC) / Tap (Mobile) Picker */}
+                <div className="mt-1 flex flex-wrap items-center gap-1">
                   {m.reactions &&
                     Object.entries(m.reactions).map(([emoji, users]) => (
                       <button
@@ -418,13 +422,20 @@ export default function ChatRoomPage() {
                         {emoji} {users.length}
                       </button>
                     ))}
-                  <div className="hidden group-hover:flex items-center gap-0.5 rounded-full border border-[#E6DBCC] bg-white px-1 py-0.5">
+                  <div
+                    className={`${
+                      activeReactMsgId === m.id ? "flex" : "hidden lg:group-hover:flex"
+                    } items-center gap-1 rounded-full border border-[#E6DBCC] bg-white px-1.5 py-0.5 shadow-xs`}
+                  >
                     {QUICK_REACTIONS.map((e) => (
                       <button
                         key={e}
                         type="button"
-                        onClick={() => sendPayload({ action: "react", messageId: m.id, emoji: e })}
-                        className="px-1 text-[11px] hover:scale-125 transition-transform cursor-pointer"
+                        onClick={() => {
+                          setActiveReactMsgId(null);
+                          void sendPayload({ action: "react", messageId: m.id, emoji: e });
+                        }}
+                        className="px-1.5 py-0.5 text-sm lg:text-[11px] lg:px-1 hover:scale-125 transition-transform cursor-pointer"
                       >
                         {e}
                       </button>
@@ -465,21 +476,21 @@ export default function ChatRoomPage() {
         )}
 
         {/* Composer */}
-        <div className="border-t border-[#E6DBCC] p-3 bg-white">
+        <div className="border-t border-[#E6DBCC] p-2.5 sm:p-3 pb-safe lg:pb-3 bg-white shrink-0">
           {data.chat.is_active ? (
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-1.5 sm:gap-2">
               {data.chat.type === "match" && (
                 <>
-                  <Button variant="outline" size="md" onClick={suggestOpeners} disabled={loadingOpeners} title="Suggest opener">
+                  <Button variant="outline" size="md" className="h-11 w-10 sm:h-10 sm:w-auto px-0 sm:px-3 shrink-0" onClick={suggestOpeners} disabled={loadingOpeners} title="Suggest opener">
                     <Sparkles className="h-4 w-4 text-[#C85A32]" />
                   </Button>
-                  <Button variant="outline" size="md" onClick={sendVoiceNote} disabled={sending} title="Send quick voice note">
+                  <Button variant="outline" size="md" className="h-11 w-10 sm:h-10 sm:w-auto px-0 sm:px-3 shrink-0" onClick={sendVoiceNote} disabled={sending} title="Send quick voice note">
                     <Mic className="h-4 w-4 text-[#275840]" />
                   </Button>
                 </>
               )}
               <Input
-                placeholder="Write a thoughtful message…"
+                placeholder="Write a message…"
                 value={text}
                 onChange={(e) => setText(e.target.value)}
                 onKeyDown={(e) => {
@@ -489,7 +500,7 @@ export default function ChatRoomPage() {
                   }
                 }}
               />
-              <Button onClick={() => void sendText()} disabled={sending || !text.trim()} className="btn-gradient-primary text-white">
+              <Button onClick={() => void sendText()} disabled={sending || !text.trim()} className="btn-gradient-primary text-white h-11 sm:h-10 px-3.5 shrink-0">
                 <Send className="h-4 w-4" />
               </Button>
             </div>

@@ -157,7 +157,7 @@ export default function GroupTablesPage() {
           </p>
         </div>
 
-        <div className="flex gap-2">
+        <div className="flex w-full sm:w-auto gap-2 overflow-x-auto no-scrollbar pb-0.5 flex-nowrap sm:flex-wrap">
           {[
             { id: "all", label: "All Tables" },
             { id: "dating", label: "Dating (3+3)" },
@@ -167,7 +167,7 @@ export default function GroupTablesPage() {
               key={f.id}
               type="button"
               onClick={() => setFilter(f.id as "all" | "dating" | "friends")}
-              className={`rounded-full border px-4 py-1.5 text-xs font-semibold cursor-pointer transition-all ${
+              className={`shrink-0 rounded-full border px-4 py-1.5 text-xs font-semibold cursor-pointer transition-all ${
                 filter === f.id
                   ? "border-[#1C1613] bg-[#1C1613] text-white"
                   : "border-[#E6DBCC] bg-white text-[#685E56] hover:border-[#C85A32]/50"

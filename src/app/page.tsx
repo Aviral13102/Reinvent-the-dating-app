@@ -52,16 +52,16 @@ export default function LandingPage() {
 
       {/* Full-Width Glass Navigation */}
       <header className="sticky top-0 z-30 border-b border-[#E6DBCC]/80 glass-panel">
-        <div className="mx-auto flex w-full max-w-[1440px] items-center justify-between px-5 py-3.5 sm:px-8 lg:px-12">
-          <Link href="/" className="flex items-center gap-3">
-            <span className="flex h-9 w-9 items-center justify-center rounded-xl btn-gradient-primary font-editorial text-sm font-bold text-white">
+        <div className="mx-auto flex w-full max-w-[1440px] items-center justify-between gap-2 px-4 sm:px-8 py-3 sm:py-3.5 lg:px-12">
+          <Link href="/" className="flex items-center gap-2.5 sm:gap-3 min-w-0">
+            <span className="flex h-8 w-8 sm:h-9 sm:w-9 shrink-0 items-center justify-center rounded-xl btn-gradient-primary font-editorial text-xs sm:text-sm font-bold text-white">
               CT
             </span>
-            <div>
-              <p className="font-editorial text-lg font-semibold leading-none text-[#1C1613]">
+            <div className="min-w-0">
+              <p className="font-editorial text-base sm:text-lg font-semibold leading-none text-[#1C1613] truncate">
                 Common Table
               </p>
-              <p className="mt-0.5 text-[10px] font-medium uppercase tracking-[0.16em] text-[#685E56]">
+              <p className="hidden sm:block mt-0.5 text-[10px] font-medium uppercase tracking-[0.16em] text-[#685E56]">
                 Bengaluru · Verified Singles
               </p>
             </div>
@@ -82,32 +82,38 @@ export default function LandingPage() {
             </Link>
           </nav>
 
-          <div className="flex items-center gap-2.5">
+          <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
+            <Link
+              href="/tour"
+              className="md:hidden rounded-xl px-2.5 py-2 text-xs font-semibold text-[#C85A32] hover:bg-[#FCEBE4] transition-colors"
+            >
+              Tour
+            </Link>
             <Link
               href="/login"
-              className="rounded-xl px-4 py-2 text-xs font-semibold text-[#1C1613] hover:bg-[#F4ECE1] transition-colors"
+              className="rounded-xl px-3 sm:px-4 py-2 text-xs font-semibold text-[#1C1613] hover:bg-[#F4ECE1] transition-colors"
             >
               Sign in
             </Link>
             <Link
               href="/onboarding"
-              className="inline-flex items-center gap-1.5 rounded-xl btn-gradient-primary px-4 py-2 text-xs font-semibold text-white transition-all"
+              className="inline-flex items-center gap-1 sm:gap-1.5 rounded-xl btn-gradient-primary px-3 sm:px-4 py-2 text-xs font-semibold text-white transition-all whitespace-nowrap"
             >
               Get Started
-              <ArrowRight className="h-3.5 w-3.5" />
+              <ArrowRight className="hidden sm:inline h-3.5 w-3.5" />
             </Link>
           </div>
         </div>
       </header>
 
       {/* Full-Viewport 12-Column Split Hero */}
-      <section className="relative z-10 mx-auto grid w-full max-w-[1440px] items-center gap-12 px-5 pb-20 pt-10 sm:px-8 lg:grid-cols-12 lg:gap-10 lg:px-12 lg:pt-16">
+      <section className="relative z-10 mx-auto grid w-full max-w-[1440px] items-center gap-10 lg:gap-12 px-5 pb-14 sm:pb-20 pt-8 sm:px-8 lg:grid-cols-12 lg:px-12 lg:pt-16">
         <div className="lg:col-span-7 animate-fade-up">
-          <Badge tone="sage" className="mb-5 px-3 py-1">
+          <Badge tone="sage" className="mb-4 sm:mb-5 px-3 py-1">
             <ShieldCheck className="h-3.5 w-3.5" />
-            Verified 22–30 Urban Singles · Zero Subscriptions Required
+            Verified 22–30 Urban Singles · Zero Subscriptions
           </Badge>
-          <h1 className="font-editorial text-5xl font-semibold leading-[1.06] tracking-tight text-[#1C1613] sm:text-6xl xl:text-7xl">
+          <h1 className="font-editorial text-4xl font-semibold leading-[1.08] tracking-tight text-[#1C1613] sm:text-6xl xl:text-7xl">
             Fewer matches.
             <br />
             Real dates.
@@ -116,23 +122,23 @@ export default function LandingPage() {
               A seat at the table.
             </span>
           </h1>
-          <p className="mt-6 max-w-2xl text-base leading-relaxed text-[#685E56] sm:text-lg">
+          <p className="mt-5 sm:mt-6 max-w-2xl text-sm sm:text-lg leading-relaxed text-[#685E56]">
             Built against swipe fatigue and catfishing. Every Thursday at 6 PM IST,
             Common Table pairs verified professionals across Bengaluru for real café
             dates and strictly balanced 3+3 Group Tables.
           </p>
 
-          <div className="mt-8 flex flex-wrap items-center gap-3.5">
+          <div className="mt-7 sm:mt-8 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 sm:gap-3.5">
             <Link
               href="/onboarding"
-              className="inline-flex h-13 items-center gap-2 rounded-2xl btn-gradient-primary px-7 text-sm font-semibold text-white transition-all"
+              className="inline-flex h-12 sm:h-13 items-center justify-center gap-2 rounded-2xl btn-gradient-primary px-7 text-sm font-semibold text-white transition-all"
             >
               Join Thursday&apos;s Drop
               <ArrowRight className="h-4 w-4" />
             </Link>
             <Link
               href="/tour"
-              className="inline-flex h-13 items-center gap-2 rounded-2xl border border-[#E6DBCC] glass-panel px-6 text-sm font-semibold text-[#1C1613] hover:bg-white transition-all"
+              className="inline-flex h-12 sm:h-13 items-center justify-center gap-2 rounded-2xl border border-[#E6DBCC] glass-panel px-6 text-sm font-semibold text-[#1C1613] hover:bg-white transition-all"
             >
               Interactive Walkthrough
             </Link>
@@ -208,6 +214,24 @@ export default function LandingPage() {
               <div className="text-[11px]">
                 <p className="font-semibold">Group Table · 3W + 3M</p>
                 <p className="text-white/75">2 seats left · Indiranagar</p>
+              </div>
+            </div>
+
+            {/* Compact Phone-only Summary Strip (since floating side pills hide on < sm) */}
+            <div className="mt-3 grid grid-cols-2 gap-2.5 sm:hidden">
+              <div className="flex items-center gap-2 rounded-2xl border border-[#E6DBCC] bg-white p-2.5">
+                <img src={sampleQr} alt="Café voucher QR" className="h-9 w-9 shrink-0 rounded-md" />
+                <div className="min-w-0 text-[10px]">
+                  <p className="font-semibold text-[#1C1613] truncate">Third Wave</p>
+                  <p className="text-[#275840] font-medium">₹100 perk</p>
+                </div>
+              </div>
+              <div className="flex items-center gap-2 rounded-2xl mesh-hero-dark p-2.5 text-white">
+                <Users className="h-4 w-4 shrink-0 text-[#E9B85B]" />
+                <div className="min-w-0 text-[10px]">
+                  <p className="font-semibold truncate">3W + 3M Table</p>
+                  <p className="text-white/75">2 seats left</p>
+                </div>
               </div>
             </div>
           </div>

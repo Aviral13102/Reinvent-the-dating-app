@@ -45,7 +45,7 @@ export default function ChatsPage() {
   }, []);
 
   return (
-    <div className="grid gap-6 lg:grid-cols-12 h-[calc(100vh-8rem)] min-h-[540px] animate-fade-up">
+    <div className="grid gap-6 lg:grid-cols-12 h-[calc(100dvh-10.5rem)] lg:h-[calc(100vh-8rem)] min-h-[420px] lg:min-h-[540px] animate-fade-up">
       {/* Left Conversation Pane */}
       <div className="lg:col-span-4 flex flex-col rounded-3xl border border-[#E6DBCC] bg-white overflow-hidden">
         <div className="border-b border-[#E6DBCC] p-5 space-y-3 bg-[#FAF6F0]/70">
